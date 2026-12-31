@@ -121,7 +121,7 @@ table 08_investor_transactions
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\klmha\Downloads\Mutual-Fund-Analytics-Day1\Mutual-Fund-Analytics\data\processed\08_investor_transactions.csv"),[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\08_investor_transactions.csv"),[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"investor_id", type text}, {"transaction_date", type date}, {"amfi_code", Int64.Type}, {"transaction_type", type text}, {"amount_inr", Int64.Type}, {"state", type text}, {"city", type text}, {"city_tier", type text}, {"age_group", type text}, {"gender", type text}, {"annual_income_lakh", type number}, {"payment_mode", type text}, {"kyc_status", type text}})
 				in

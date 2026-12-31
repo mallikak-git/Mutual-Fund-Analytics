@@ -81,7 +81,7 @@ table 03_aum_by_fund_house
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\klmha\Downloads\Mutual-Fund-Analytics-Day1\Mutual-Fund-Analytics\data\processed\03_aum_by_fund_house.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\03_aum_by_fund_house.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"fund_house", type text}, {"aum_lakh_crore", type number}, {"aum_crore", Int64.Type}, {"num_schemes", Int64.Type}})
 				in

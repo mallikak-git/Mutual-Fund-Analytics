@@ -82,7 +82,7 @@ table 04_monthly_sip_inflows
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\klmha\Downloads\Mutual-Fund-Analytics-Day1\Mutual-Fund-Analytics\data\processed\04_monthly_sip_inflows.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\04_monthly_sip_inflows.csv"),[Delimiter=",", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type date}, {"sip_inflow_crore", Int64.Type}, {"active_sip_accounts_crore", type number}, {"new_sip_accounts_lakh", type number}, {"sip_aum_lakh_crore", type number}, {"yoy_growth_pct", type number}})
 				in

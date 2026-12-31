@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["01_fund_master","02_nav_history","03_aum_by_fund_house","04_monthly_sip_inflows","05_category_inflows","06_industry_folio_count","07_scheme_performance","08_investor_transactions","09_portfolio_holdings","10_benchmark_indices"]
+annotation PBI_QueryOrder = ["DataFolderPath","01_fund_master","02_nav_history","03_aum_by_fund_house","04_monthly_sip_inflows","05_category_inflows","06_industry_folio_count","07_scheme_performance","08_investor_transactions","09_portfolio_holdings","10_benchmark_indices"]
 
 annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 

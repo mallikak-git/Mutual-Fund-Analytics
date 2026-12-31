@@ -1,9 +1,6 @@
 table 01_fund_master
 	lineageTag: 7e89b6cc-ec57-41b5-a5ef-84ebd1eef0ee
 
-	measure 'Total AUM' = "₹81 Lakh Cr"
-		lineageTag: 446377e0-54ad-479b-9d9f-f45b0b48c67e
-
 	column amfi_code
 		dataType: int64
 		formatString: 0
@@ -143,7 +140,7 @@ table 01_fund_master
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents("C:\Users\klmha\Downloads\Mutual-Fund-Analytics-Day1\Mutual-Fund-Analytics\data\processed\01_fund_master.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    Source = Csv.Document(File.Contents(Text.TrimEnd(DataFolderPath, "\") & "\01_fund_master.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
 				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"fund_house", type text}, {"scheme_name", type text}, {"category", type text}, {"sub_category", type text}, {"plan", type text}, {"launch_date", type date}, {"benchmark", type text}, {"expense_ratio_pct", type number}, {"exit_load_pct", type number}, {"min_sip_amount", Int64.Type}, {"min_lumpsum_amount", Int64.Type}, {"fund_manager", type text}, {"risk_category", type text}, {"sebi_category_code", type text}})
 				in

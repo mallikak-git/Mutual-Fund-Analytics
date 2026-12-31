@@ -1,0 +1,6 @@
+expression DataFolderPath = "C:\Users\klmha\Downloads\Mutual-Fund-Analytics-Day1\Mutual-Fund-Analytics\data\processed" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
