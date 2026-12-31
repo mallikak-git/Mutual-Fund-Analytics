@@ -21,3 +21,6 @@ Untitled*.ipynb
 /Bluestock_Mutual_Fund_Analytics.pbix.Report/
 /Bluestock_Mutual_Fund_Analytics.pbix.SemanticModel/
 
+# Local database and binary Power BI files
+*.db
+*.pbix
