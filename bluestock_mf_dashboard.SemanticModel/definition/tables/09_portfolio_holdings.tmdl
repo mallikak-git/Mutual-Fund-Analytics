@@ -1,0 +1,94 @@
+table 09_portfolio_holdings
+	lineageTag: 1df8f0c4-4030-4c90-ab28-a0cd328e15d8
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 32126d86-1d45-4cad-84b3-c3961b60aa2a
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_symbol
+		dataType: string
+		lineageTag: 6a9eec42-c417-4658-a16a-03548ebd9abb
+		summarizeBy: none
+		sourceColumn: stock_symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column stock_name
+		dataType: string
+		lineageTag: e5cf884f-5754-4579-ba8c-17d3f74e837e
+		summarizeBy: none
+		sourceColumn: stock_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column sector
+		dataType: string
+		lineageTag: e444b8d8-5175-4085-b9fe-6348ea96748d
+		summarizeBy: none
+		sourceColumn: sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column weight_pct
+		dataType: double
+		lineageTag: f2c6d3b1-20e5-402b-ba1e-b958b13248a3
+		summarizeBy: sum
+		sourceColumn: weight_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column market_value_cr
+		dataType: double
+		lineageTag: a52e598f-b5d0-4bda-82bf-80751ed055b0
+		summarizeBy: sum
+		sourceColumn: market_value_cr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column current_price_inr
+		dataType: double
+		lineageTag: 9f818780-03e0-4f4c-b1f4-1de686a6cde9
+		summarizeBy: sum
+		sourceColumn: current_price_inr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column portfolio_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 921c6da4-ee84-4c09-9446-a54e7c997e3c
+		summarizeBy: none
+		sourceColumn: portfolio_date
+
+		variation Variation
+			isDefault
+			relationship: d45a2343-7c7a-4db2-97e1-4a90c6177c4c
+			defaultHierarchy: LocalDateTable_7cac9141-85af-44c6-94ff-15766f291f3a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 09_portfolio_holdings = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\klmha\Downloads\Mutual-Fund-Analytics-Day1\Mutual-Fund-Analytics\data\processed\09_portfolio_holdings.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"stock_symbol", type text}, {"stock_name", type text}, {"sector", type text}, {"weight_pct", type number}, {"market_value_cr", type number}, {"current_price_inr", type number}, {"portfolio_date", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

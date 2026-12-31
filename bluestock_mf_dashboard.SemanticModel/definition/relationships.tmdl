@@ -1,0 +1,64 @@
+relationship 5082b560-36df-4f98-9af7-cd9245129824
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 01_fund_master.launch_date
+	toColumn: LocalDateTable_ae726601-ac7a-49f8-a659-8041357fc79f.Date
+
+relationship AutoDetected_a4388342-bed2-405f-a73b-365894a84436
+	fromColumn: 02_nav_history.amfi_code
+	toColumn: 01_fund_master.amfi_code
+
+relationship faed5c8e-1759-4eef-895e-d3ce2dba8c29
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 03_aum_by_fund_house.date
+	toColumn: LocalDateTable_8d4739a8-60d2-4b8e-9955-0d1a99e521c6.Date
+
+relationship 11ba736a-25d6-4aac-be31-4b7e25d8f2a5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 04_monthly_sip_inflows.month
+	toColumn: LocalDateTable_c56c7c1b-8c79-4a52-8509-8ad02e71ddc3.Date
+
+relationship e0d9b9e8-9fcd-4381-8dcd-89e89b83cc1e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 05_category_inflows.month
+	toColumn: LocalDateTable_d428a6f0-b301-4535-acc6-db1dc76cfcc3.Date
+
+relationship e159ddf4-24ab-492f-9476-e219f6da69f9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 06_industry_folio_count.month
+	toColumn: LocalDateTable_40cfc71d-3b49-4926-b79a-71f23b98116d.Date
+
+relationship ed121d89-9980-471e-9ad4-0f0bf9a6143d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 08_investor_transactions.transaction_date
+	toColumn: LocalDateTable_b1c8c1ca-1b6f-42e2-9401-debdf61e8008.Date
+
+relationship AutoDetected_b7034bf3-6d8a-4b33-85a1-84d1eece25b7
+	fromColumn: 08_investor_transactions.amfi_code
+	toColumn: 01_fund_master.amfi_code
+
+relationship d45a2343-7c7a-4db2-97e1-4a90c6177c4c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 09_portfolio_holdings.portfolio_date
+	toColumn: LocalDateTable_7cac9141-85af-44c6-94ff-15766f291f3a.Date
+
+relationship AutoDetected_000b703d-da9c-4cf1-bcc0-b84aa6068a6a
+	fromColumn: 09_portfolio_holdings.amfi_code
+	toColumn: 01_fund_master.amfi_code
+
+relationship adbb8809-2bf8-435f-b4a0-d1d5e2b0b9d1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DateTable.Date
+	toColumn: LocalDateTable_6ecb6297-3724-4a0d-912a-97d5ce9cf48f.Date
+
+relationship fd250a89-7f02-ac2b-067e-722a134570cf
+	fromColumn: 02_nav_history.date
+	toColumn: DateTable.Date
+
+relationship 9fe06331-7cf3-c76d-6ad6-3d17e2cd42e8
+	fromColumn: 10_benchmark_indices.date
+	toColumn: DateTable.Date
+
+relationship 28fbda09-454d-6c38-1c48-2f2c93d822b5
+	fromColumn: 01_fund_master.amfi_code
+	toColumn: 07_scheme_performance.amfi_code
+

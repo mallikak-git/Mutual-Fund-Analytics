@@ -1,0 +1,153 @@
+table 01_fund_master
+	lineageTag: 7e89b6cc-ec57-41b5-a5ef-84ebd1eef0ee
+
+	measure 'Total AUM' = "₹81 Lakh Cr"
+		lineageTag: 446377e0-54ad-479b-9d9f-f45b0b48c67e
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: eb4fde8a-cfdd-4d30-a8d7-f44d495d70f1
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column fund_house
+		dataType: string
+		lineageTag: e1703c49-59d6-4f39-98b0-6c2e0ea0c636
+		summarizeBy: none
+		sourceColumn: fund_house
+
+		annotation SummarizationSetBy = Automatic
+
+	column scheme_name
+		dataType: string
+		lineageTag: aaa59a6a-ffe9-4181-9e8c-9781adb5c8c0
+		summarizeBy: none
+		sourceColumn: scheme_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 9435219b-3e75-455e-9bca-4d8e6765fe5d
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_category
+		dataType: string
+		lineageTag: dd632f86-b159-47e9-ae83-d78e6b59d834
+		summarizeBy: none
+		sourceColumn: sub_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column plan
+		dataType: string
+		lineageTag: d1240de7-0dca-4950-af7f-c9a70d7c6005
+		summarizeBy: none
+		sourceColumn: plan
+
+		annotation SummarizationSetBy = Automatic
+
+	column launch_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 44f85992-11ab-4118-adf1-224a9b0d8366
+		summarizeBy: none
+		sourceColumn: launch_date
+
+		variation Variation
+			isDefault
+			relationship: 5082b560-36df-4f98-9af7-cd9245129824
+			defaultHierarchy: LocalDateTable_ae726601-ac7a-49f8-a659-8041357fc79f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column benchmark
+		dataType: string
+		lineageTag: 9e328cd6-e737-4af8-93b8-2ac4557b5fba
+		summarizeBy: none
+		sourceColumn: benchmark
+
+		annotation SummarizationSetBy = Automatic
+
+	column expense_ratio_pct
+		dataType: double
+		lineageTag: 63b5ff83-6bec-4a9e-9a2c-da65076a037e
+		summarizeBy: sum
+		sourceColumn: expense_ratio_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column exit_load_pct
+		dataType: double
+		lineageTag: 0eaef4dc-4b5b-47d9-982e-c3ac3710e211
+		summarizeBy: sum
+		sourceColumn: exit_load_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column min_sip_amount
+		dataType: int64
+		formatString: 0
+		lineageTag: 97b126e5-4d85-4334-a609-021f7a56ff30
+		summarizeBy: sum
+		sourceColumn: min_sip_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column min_lumpsum_amount
+		dataType: int64
+		formatString: 0
+		lineageTag: e16942a9-e422-4a5e-8dd7-307d9baa57ca
+		summarizeBy: sum
+		sourceColumn: min_lumpsum_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column fund_manager
+		dataType: string
+		lineageTag: 38845274-0163-4ca4-8e27-2d3719d0ce91
+		summarizeBy: none
+		sourceColumn: fund_manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_category
+		dataType: string
+		lineageTag: d20dbd76-b588-4feb-a47f-660cdcae1883
+		summarizeBy: none
+		sourceColumn: risk_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column sebi_category_code
+		dataType: string
+		lineageTag: bed592a2-90c8-46e0-9b92-a3f3787e4d4d
+		summarizeBy: none
+		sourceColumn: sebi_category_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 01_fund_master = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\klmha\Downloads\Mutual-Fund-Analytics-Day1\Mutual-Fund-Analytics\data\processed\01_fund_master.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"fund_house", type text}, {"scheme_name", type text}, {"category", type text}, {"sub_category", type text}, {"plan", type text}, {"launch_date", type date}, {"benchmark", type text}, {"expense_ratio_pct", type number}, {"exit_load_pct", type number}, {"min_sip_amount", Int64.Type}, {"min_lumpsum_amount", Int64.Type}, {"fund_manager", type text}, {"risk_category", type text}, {"sebi_category_code", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,72 @@
+table 02_nav_history
+	lineageTag: 4314fae3-6112-4d08-a317-d8ea2220e4b9
+
+	/// Scheme NAV indexed to 100 on the first visible trading date in the selected DateTable range. Requires exactly one selected scheme and one selected benchmark index.
+	measure 'NAV Indexed (Base 100)' =
+			IF (
+			    HASONEVALUE ( '07_scheme_performance'[scheme_name] )
+			        && HASONEVALUE ( '10_benchmark_indices'[index_name] ),
+			    VAR CurrentNAV =
+			        SELECTEDVALUE ( '02_nav_history'[nav] )
+			    VAR BaseDate =
+			        CALCULATE (
+			            MIN ( '02_nav_history'[date] ),
+			            ALLSELECTED ( 'DateTable'[Date] )
+			        )
+			    VAR BaseNAV =
+			        CALCULATE (
+			            SELECTEDVALUE ( '02_nav_history'[nav] ),
+			            REMOVEFILTERS ( 'DateTable' ),
+			            'DateTable'[Date] = BaseDate
+			        )
+			    RETURN
+			        IF (
+			            NOT ISBLANK ( CurrentNAV ) && NOT ISBLANK ( BaseNAV ),
+			            DIVIDE ( CurrentNAV, BaseNAV ) * 100
+			        )
+			)
+		formatString: #,0.00
+		lineageTag: 331a04be-2a06-451d-911d-26e1e5b83fef
+
+	column amfi_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a8114bc-190d-4188-a65d-f841e8fa89e2
+		summarizeBy: none
+		sourceColumn: amfi_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 32b38298-3302-4cc4-b8e5-e16c9b68d191
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column nav
+		dataType: double
+		lineageTag: 682ae654-0482-4c6e-af0f-0b6c32a62909
+		summarizeBy: sum
+		sourceColumn: nav
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 02_nav_history = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\klmha\Downloads\Mutual-Fund-Analytics-Day1\Mutual-Fund-Analytics\data\processed\02_nav_history.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"amfi_code", Int64.Type}, {"date", type date}, {"nav", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

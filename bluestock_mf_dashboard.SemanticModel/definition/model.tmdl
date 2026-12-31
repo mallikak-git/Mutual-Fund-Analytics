@@ -1,0 +1,38 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["01_fund_master","02_nav_history","03_aum_by_fund_house","04_monthly_sip_inflows","05_category_inflows","06_industry_folio_count","07_scheme_performance","08_investor_transactions","09_portfolio_holdings","10_benchmark_indices"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table 01_fund_master
+ref table DateTableTemplate_053835fa-dd98-4c00-8e3f-b254f23c80b1
+ref table LocalDateTable_ae726601-ac7a-49f8-a659-8041357fc79f
+ref table 02_nav_history
+ref table 03_aum_by_fund_house
+ref table LocalDateTable_8d4739a8-60d2-4b8e-9955-0d1a99e521c6
+ref table 04_monthly_sip_inflows
+ref table LocalDateTable_c56c7c1b-8c79-4a52-8509-8ad02e71ddc3
+ref table 05_category_inflows
+ref table LocalDateTable_d428a6f0-b301-4535-acc6-db1dc76cfcc3
+ref table 06_industry_folio_count
+ref table LocalDateTable_40cfc71d-3b49-4926-b79a-71f23b98116d
+ref table 07_scheme_performance
+ref table 08_investor_transactions
+ref table LocalDateTable_b1c8c1ca-1b6f-42e2-9401-debdf61e8008
+ref table 09_portfolio_holdings
+ref table LocalDateTable_7cac9141-85af-44c6-94ff-15766f291f3a
+ref table 10_benchmark_indices
+ref table DateTable
+ref table LocalDateTable_6ecb6297-3724-4a0d-912a-97d5ce9cf48f
+
+ref cultureInfo en-US
+

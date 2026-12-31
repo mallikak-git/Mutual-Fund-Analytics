@@ -1,0 +1,48 @@
+table 05_category_inflows
+	lineageTag: b467a393-6a20-45c6-8559-381ae10771ae
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f16ba80f-642c-442d-a33d-d70bbf1d8c32
+		summarizeBy: none
+		sourceColumn: month
+
+		variation Variation
+			isDefault
+			relationship: e0d9b9e8-9fcd-4381-8dcd-89e89b83cc1e
+			defaultHierarchy: LocalDateTable_d428a6f0-b301-4535-acc6-db1dc76cfcc3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column category
+		dataType: string
+		lineageTag: 86c299ac-0e76-4536-a7ae-11809890db0f
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_inflow_crore
+		dataType: int64
+		formatString: 0
+		lineageTag: cfedec05-8a99-42d1-91b6-dc06563c18cf
+		summarizeBy: sum
+		sourceColumn: net_inflow_crore
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 05_category_inflows = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\klmha\Downloads\Mutual-Fund-Analytics-Day1\Mutual-Fund-Analytics\data\processed\05_category_inflows.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"month", type date}, {"category", type text}, {"net_inflow_crore", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

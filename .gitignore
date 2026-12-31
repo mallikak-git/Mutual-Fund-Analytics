@@ -5,3 +5,19 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 .DS_Store
+
+# Temporary Power BI backups
+_backup_*/
+
+# Accidental/empty notebooks
+Untitled*.ipynb
+
+
+# Power BI local settings and cache
+**/.pbi/
+
+# Duplicate Power BI Save As project
+/Bluestock_Mutual_Fund_Analytics.pbix.pbip
+/Bluestock_Mutual_Fund_Analytics.pbix.Report/
+/Bluestock_Mutual_Fund_Analytics.pbix.SemanticModel/
+

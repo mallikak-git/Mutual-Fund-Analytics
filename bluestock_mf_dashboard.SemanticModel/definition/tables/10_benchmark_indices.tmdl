@@ -1,0 +1,71 @@
+table 10_benchmark_indices
+	lineageTag: afc3443a-794d-4e89-8ec4-54dd0117a0b0
+
+	/// Benchmark index close value indexed to 100 on the first visible trading date in the selected DateTable range. Requires exactly one selected scheme and one selected benchmark index.
+	measure 'Benchmark Indexed (Base 100)' =
+			IF (
+			    HASONEVALUE ( '07_scheme_performance'[scheme_name] )
+			        && HASONEVALUE ( '10_benchmark_indices'[index_name] ),
+			    VAR CurrentValue =
+			        SELECTEDVALUE ( '10_benchmark_indices'[close_value] )
+			    VAR BaseDate =
+			        CALCULATE (
+			            MIN ( '10_benchmark_indices'[date] ),
+			            ALLSELECTED ( 'DateTable'[Date] )
+			        )
+			    VAR BaseValue =
+			        CALCULATE (
+			            SELECTEDVALUE ( '10_benchmark_indices'[close_value] ),
+			            REMOVEFILTERS ( 'DateTable' ),
+			            'DateTable'[Date] = BaseDate
+			        )
+			    RETURN
+			        IF (
+			            NOT ISBLANK ( CurrentValue ) && NOT ISBLANK ( BaseValue ),
+			            DIVIDE ( CurrentValue, BaseValue ) * 100
+			        )
+			)
+		formatString: #,0.00
+		lineageTag: e4c41a53-8d15-4109-a13b-d5499cdba362
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 28888ec6-147b-4d50-a299-478575243165
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column index_name
+		dataType: string
+		lineageTag: 484e2336-167d-473c-8795-7ff56f1fc9da
+		summarizeBy: none
+		sourceColumn: index_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column close_value
+		dataType: double
+		lineageTag: fe4143ec-b8bc-4dc9-98db-672c35b35c1d
+		summarizeBy: sum
+		sourceColumn: close_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 10_benchmark_indices = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\klmha\Downloads\Mutual-Fund-Analytics-Day1\Mutual-Fund-Analytics\data\processed\10_benchmark_indices.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"index_name", type text}, {"close_value", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
